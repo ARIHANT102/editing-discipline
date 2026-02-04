@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>90-Day Video Editing Challenge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #7c3aed;
+            --secondary: #5b21b6;
+            --accent: #8b5cf6;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--accent), #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            color: #cbd5e1;
+        }
+
+        .challenge-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .challenge-badge {
+            background: rgba(124, 58, 237, 0.2);
+            border-radius: 12px;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(124, 58, 237, 0.4);
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1100px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card h2 i {
+            font-size: 1.5rem;
+        }
+
+        /* Daily Challenge Calendar */
+        .calendar-container {
+            margin-bottom: 25px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .week-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .week-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .day-box {
+            aspect-ratio: 1;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .day-box:hover {
+            background: rgba(124, 58, 237, 0.2);
+            border-color: var(--accent);
+        }
+
+        .day-box.current {
+            background: rgba(124, 58, 237, 0.3);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+        }
+
+        .day-box.completed {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--success);
+        }
+
+        .day-box.locked {
+            background: rgba(148, 163, 184, 0.1);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .day-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .day-name {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Task Container */
+        .task-container {
+            margin-bottom: 25px;
+        }
+
+        .current-task {
+            background: rgba(124, 58, 237, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .task-title {
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        .task-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .status-completed {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .task-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(to right, var(--success), #34d399);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(139, 92, 246, 0.1);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            margin-top: 30px;
+        }
+
+        .progress-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 6px;
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Resources Section */
+        .resources-section {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .tool-item {
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .tool-item:hover {
+            background: rgba(124, 58, 237, 0.1);
+            border-color: var(--accent);
+        }
+
+        .tool-item.selected {
+            background: rgba(124, 58, 237, 0.2);
+            border-color: var(--primary);
+        }
+
+        .tool-item i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .tool-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .tool-category {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: white;
+        }
+
+        /* Achievements */
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .achievement-badge {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .achievement-badge.unlocked {
+            border-left: 4px solid var(--success);
+        }
+
+        .achievement-badge.locked {
+            opacity: 0.5;
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .achievement-badge.unlocked .achievement-icon {
+            color: var(--success);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .motivation-quote {
+            font-style: italic;
+            margin-top: 10px;
+            color: #cbd5e1;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .challenge-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .day-box {
+                padding: 5px;
+            }
+            
+            .day-number {
+                font-size: 1.2rem;
+            }
+            
+            .task-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-video"></i> 90-Day Video Editing Challenge</h1>
+            <p class="tagline">Master video editing in 90 days with daily structured challenges, weekly projects, and monthly milestones.</p>
+            
+            <div class="challenge-info">
+                <div class="challenge-badge">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>90-Day Intensive Learning</span>
+                </div>
+                <div class="challenge-badge">
+                    <i class="fas fa-tasks"></i>
+                    <span>Daily Targets • Weekly Reviews • Monthly Projects</span>
+                </div>
+                <div class="challenge-badge">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress Tracking & Discipline Building</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value" id="current-day">1</div>
+                <div class="stat-label">Current Day of Challenge</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="completed-days">0</div>
+                <div class="stat-label">Days Completed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="current-streak">0</div>
+                <div class="stat-label">Current Streak</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="days-left">90</div>
+                <div class="stat-label">Days Left</div>
+            </div>
+        </div>
+
+        <div class="main-layout">
+            <!-- Daily Challenge Card -->
+            <div class="card">
+                <h2><i class="fas fa-calendar-day"></i> Daily Challenge (7-Day View)</h2>
+                
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h3 id="current-week">Week 1: Days 1-7</h3>
+                        <div class="week-nav">
+                            <button class="btn btn-outline btn-small" id="prev-week">
+                                <i class="fas fa-chevron-left"></i> Previous Week
+                            </button>
+                            <button class="btn btn-outline btn-small" id="next-week">
+                                Next Week <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="week-days" id="week-days">
+                        <!-- 7 days will be dynamically generated here -->
+                    </div>
+                </div>
+                
+                <div class="task-container">
+                    <h3>Today's Task</h3>
+                    <div class="current-task" id="current-task">
+                        <!-- Today's task will be loaded here -->
+                    </div>
+                    
+                    <div class="task-actions">
+                        <button class="btn btn-success" id="complete-task">
+                            <i class="fas fa-check-circle"></i> Complete Today's Task
+                        </button>
+                        <button class="btn btn-outline" id="skip-task">
+                            <i class="fas fa-forward"></i> Skip (Not Recommended)
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span>Daily Challenge Progress</span>
+                            <span id="daily-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="daily-progress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Challenge Card -->
+            <div class="card">
+                <h2><i class="fas fa-calendar-week"></i> Weekly Challenge</h2>
+                
+                <div class="task-container" id="weekly-task-container">
+                    <!-- Current weekly task will be loaded here -->
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span>Weekly Challenge Progress</span>
+                            <span id="weekly-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="weekly-progress"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-actions">
+                    <button class="btn btn-primary" id="complete-weekly">
+                        <i class="fas fa-check-circle"></i> Complete Weekly Challenge
+                    </button>
+                </div>
+            </div>
+
+            <!-- Monthly Challenge Card -->
+            <div class="card">
+                <h2><i class="fas fa-calendar-alt"></i> Monthly Challenge</h2>
+                
+                <div class="task-container" id="monthly-task-container">
+                    <!-- Current monthly task will be loaded here -->
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span>Monthly Challenge Progress</span>
+                            <span id="monthly-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="monthly-progress"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-actions">
+                    <button class="btn btn-primary" id="complete-monthly">
+                        <i class="fas fa-check-circle"></i> Complete Monthly Challenge
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tools & Resources Card -->
+            <div class="card resources-section">
+                <h2><i class="fas fa-tools"></i> Editing Tools & Resources</h2>
+                
+                <div class="form-group">
+                    <label>Which tools do you use for editing?</label>
+                    <div class="tools-grid" id="tools-grid">
+                        <!-- Tool options will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="resource-storage">Where do you save your editing resources?</label>
+                    <select class="form-control" id="resource-storage">
+                        <option value="">Select storage option</option>
+                        <option value="local">Local Computer</option>
+                        <option value="external">External Hard Drive</option>
+                        <option value="cloud">Cloud Storage (Google Drive, Dropbox, etc.)</option>
+                        <option value="nas">NAS (Network Attached Storage)</option>
+                        <option value="multiple">Multiple Locations</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="software-type">What type of editing software are you interested in?</label>
+                    <select class="form-control" id="software-type">
+                        <option value="">Select software level</option>
+                        <option value="beginner">Beginner-Friendly (iMovie, Shotcut, Filmora)</option>
+                        <option value="intermediate">Intermediate (DaVinci Resolve, Premiere Pro, Final Cut Pro)</option>
+                        <option value="advanced">Advanced (After Effects, Nuke, Cinema 4D)</option>
+                        <option value="all">All of the above</option>
+                    </select>
+                </div>
+
+                <div class="task-actions">
+                    <button class="btn btn-primary" id="save-resources">
+                        <i class="fas fa-save"></i> Save Resources & Tools
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Card -->
+        <div class="card">
+            <h2><i class="fas fa-trophy"></i> Achievements & Milestones</h2>
+            <div class="achievements-container" id="achievements-container">
+                <!-- Achievements will be loaded here -->
+            </div>
+        </div>
+
+        <footer>
+            <p>90-Day Video Editing Challenge &copy; 2023 | Build Discipline, Master Editing</p>
+            <p class="motivation-quote" id="motivation-quote">"The secret of getting ahead is getting started." - Mark Twain</p>
+        </footer>
+    </div>
+
+    <!-- Task Completion Modal -->
+    <div class="modal" id="completion-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-check-circle"></i> Challenge Completed!</h3>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div style="margin: 20px 0;">
+                <p id="modal-message">Great job completing your daily challenge! You're one step closer to mastering video editing.</p>
+                <div style="margin-top: 15px; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 10px;">
+                    <h4 style="color: var(--success); margin-bottom: 10px;">Next Challenge Unlocked!</h4>
+                    <p id="next-challenge">Your next challenge will appear here.</p>
+                </div>
+            </div>
+            <div class="task-actions">
+                <button class="btn btn-success" id="next-task-btn">
+                    <i class="fas fa-forward"></i> Continue to Next Challenge
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Motivation quotes for daily inspiration
+        const motivationQuotes = [
+            "The secret of getting ahead is getting started. - Mark Twain",
+            "Consistency is what transforms average into excellence. - Unknown",
+            "Editing is where the magic happens. It's where you turn good footage into a great story. - Unknown",
+            "You don't have to be great to start, but you have to start to be great. - Zig Ziglar",
+            "Every master was once a beginner. Every pro was once an amateur. - Robin Sharma",
+            "Small daily improvements are the key to staggering long-term results. - Unknown",
+            "The best time to start editing was yesterday. The second best time is now. - Unknown",
+            "Creativity is intelligence having fun. - Albert Einstein",
+            "The difference between ordinary and extraordinary is that little extra. - Jimmy Johnson",
+            "Discipline is choosing between what you want now and what you want most. - Abraham Lincoln"
+        ];
+
+        // Editing tools data
+        const editingTools = [
+            { id: 1, name: "Adobe Premiere Pro", category: "Professional", icon: "fas fa-film" },
+            { id: 2, name: "Final Cut Pro", category: "Professional", icon: "fas fa-cut" },
+            { id: 3, name: "DaVinci Resolve", category: "Professional", icon: "fas fa-palette" },
+            { id: 4, name: "Adobe After Effects", category: "VFX/Motion", icon: "fas fa-star" },
+            { id: 5, name: "iMovie", category: "Beginner", icon: "fas fa-video" },
+            { id: 6, name: "Filmora", category: "Beginner", icon: "fas fa-play-circle" },
+            { id: 7, name: "Shotcut", category: "Beginner", icon: "fas fa-scissors" },
+            { id: 8, name: "Blender", category: "3D/VFX", icon: "fas fa-cube" },
+            { id: 9, name: "Audacity", category: "Audio", icon: "fas fa-volume-up" },
+            { id: 10, name: "Photoshop", category: "Graphics", icon: "fas fa-image" },
+            { id: 11, name: "Illustrator", category: "Graphics", icon: "fas fa-pen-nib" },
+            { id: 12, name: "Canva", category: "Graphics", icon: "fas fa-paint-brush" }
+        ];
+
+        // 90-Day Challenge Tasks
+        const dailyTasks = Array.from({length: 90}, (_, i) => ({
+            id: i + 1,
+            title: `Day ${i + 1} Challenge`,
+            description: getDailyTaskDescription(i + 1),
+            completed: false,
+            locked: i > 0 // All days except day 1 are locked initially
+        }));
+
+        // Weekly tasks (13 weeks for 90 days)
+        const weeklyTasks = Array.from({length: 13}, (_, i) => ({
+            id: i + 1,
+            title: `Week ${i + 1} Project`,
+            description: getWeeklyTaskDescription(i + 1),
+            completed: false,
+            locked: i > 0
+        }));
+
+        // Monthly tasks (3 months for 90 days)
+        const monthlyTasks = Array.from({length: 3}, (_, i) => ({
+            id: i + 1,
+            title: `Month ${i + 1} Masterpiece`,
+            description: getMonthlyTaskDescription(i + 1),
+            completed: false,
+            locked: i > 0
+        }));
+
+        // Generate task descriptions
+        function getDailyTaskDescription(day) {
+            const tasks = [
+                "Learn about the editing workspace and basic tools.",
+                "Import and organize footage in your editing software.",
+                "Practice basic cuts and trimming clips on the timeline.",
+                "Learn to add and adjust audio levels.",
+                "Experiment with basic transitions between clips.",
+                "Add text and titles to your video.",
+                "Learn about color correction basics.",
+                "Practice exporting your video with proper settings.",
+                "Create a simple montage with music.",
+                "Learn about keyframes for simple animations.",
+                "Practice picture-in-picture effect.",
+                "Work with green screen/chroma key.",
+                "Learn about different video formats and codecs.",
+                "Create a short promotional video.",
+                "Practice audio ducking for voiceovers.",
+                "Learn about multicam editing.",
+                "Experiment with different video effects.",
+                "Create a video with split-screen effect.",
+                "Practice color grading for mood.",
+                "Learn about stabilization for shaky footage.",
+                "Create a video with slow motion effects.",
+                "Practice syncing audio with video.",
+                "Learn about masking techniques.",
+                "Create a video with animated graphics.",
+                "Practice advanced trimming techniques.",
+                "Learn about nesting sequences.",
+                "Experiment with blending modes.",
+                "Create a video with time remapping.",
+                "Practice advanced audio mixing.",
+                "Learn about 3D text and titles."
+            ];
+            
+            // Repeat tasks for 90 days
+            return tasks[day % tasks.length] || "Practice advanced editing techniques to improve your skills.";
+        }
+
+        function getWeeklyTaskDescription(week) {
+            const tasks = [
+                "Complete a 1-minute video edit from start to finish.",
+                "Create a video with at least 3 different transitions.",
+                "Edit a video with proper color correction and grading.",
+                "Create a montage video with matching music beats.",
+                "Edit a short documentary-style video with voiceover.",
+                "Create a promotional video for a product or service.",
+                "Edit a music video with creative effects.",
+                "Create a tutorial video with clear instructions.",
+                "Edit a short film with proper narrative structure.",
+                "Create a video with advanced visual effects.",
+                "Edit a multi-camera interview or performance.",
+                "Create a video with animated infographics.",
+                "Complete a comprehensive video project showcasing all learned skills."
+            ];
+            
+            return tasks[week - 1] || "Complete a comprehensive video project showcasing all learned skills.";
+        }
+
+        function getMonthlyTaskDescription(month) {
+            const tasks = [
+                "Complete a 3-5 minute short film with story, audio, and effects.",
+                "Create a professional demo reel showcasing your best work.",
+                "Complete a complex video project for a client or personal brand."
+            ];
+            
+            return tasks[month - 1] || "Complete a complex video project showcasing mastery of editing skills.";
+        }
+
+        // Achievements data
+        const achievements = [
+            { id: 1, name: "First Step", description: "Complete Day 1 of the challenge", icon: "fas fa-football-ball", unlocked: false },
+            { id: 2, name: "Week 1 Complete", description: "Finish your first week of editing", icon: "fas fa-calendar-check", unlocked: false },
+            { id: 3, name: "Month 1 Master", description: "Complete your first month of the challenge", icon: "fas fa-trophy", unlocked: false },
+            { id: 4, name: "Consistency King", description: "Maintain a 7-day streak", icon: "fas fa-fire", unlocked: false },
+            { id: 5, name: "Halfway There", description: "Complete 45 days of the challenge", icon: "fas fa-flag-checkered", unlocked: false },
+            { id: 6, name: "Editing Pro", description: "Complete the 90-day challenge", icon: "fas fa-crown", unlocked: false },
+            { id: 7, name: "Tool Master", description: "Select your editing tools", icon: "fas fa-tools", unlocked: false },
+            { id: 8, name: "Resourceful Editor", description: "Save your resource storage location", icon: "fas fa-save", unlocked: false }
+        ];
+
+        // App state
+        let appState = {
+            currentDay: 1,
+            currentWeek: 1,
+            currentMonth: 1,
+            completedDays: 0,
+            currentStreak: 0,
+            lastCompletionDate: null,
+            selectedTools: [],
+            resourceStorage: "",
+            softwareType: "",
+            dailyTasks: dailyTasks,
+            weeklyTasks: weeklyTasks,
+            monthlyTasks: monthlyTasks,
+            weekOffset: 0 // For navigating weeks
+        };
+
+        // DOM elements
+        const weekDaysContainer = document.getElementById('week-days');
+        const currentTaskContainer = document.getElementById('current-task');
+        const weeklyTaskContainer = document.getElementById('weekly-task-container');
+        const monthlyTaskContainer = document.getElementById('monthly-task-container');
+        const toolsGrid = document.getElementById('tools-grid');
+        const saveResourcesBtn = document.getElementById('save-resources');
+        const completionModal = document.getElementById('completion-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const nextTaskBtn = document.getElementById('next-task-btn');
+        const completeTaskBtn = document.getElementById('complete-task');
+        const skipTaskBtn = document.getElementById('skip-task');
+        const completeWeeklyBtn = document.getElementById('complete-weekly');
+        const completeMonthlyBtn = document.getElementById('complete-monthly');
+        const prevWeekBtn = document.getElementById('prev-week');
+        const nextWeekBtn = document.getElementById('next-week');
+        const currentWeekElement = document.getElementById('current-week');
+        const modalMessage = document.getElementById('modal-message');
+        const nextChallengeElement = document.getElementById('next-challenge');
+        const achievementsContainer = document.getElementById('achievements-container');
+        const motivationQuoteElement = document.getElementById('motivation-quote');
+        const currentDayElement = document.getElementById('current-day');
+        const completedDaysElement = document.getElementById('completed-days');
+        const currentStreakElement = document.getElementById('current-streak');
+        const daysLeftElement = document.getElementById('days-left');
+
+        // Initialize the app
+        function initApp() {
+            loadStateFromStorage();
+            displayRandomQuote();
+            renderWeekCalendar();
+            renderCurrentTask();
+            renderWeeklyTask();
+            renderMonthlyTask();
+            renderTools();
+            renderAchievements();
+            updateProgressBars();
+            updateStats();
+            
+            // Set up event listeners
+            saveResourcesBtn.addEventListener('click', saveResources);
+            closeModalBtn.addEventListener('click', () => completionModal.classList.remove('active'));
+            nextTaskBtn.addEventListener('click', handleNextTask);
+            completeTaskBtn.addEventListener('click', completeCurrentTask);
+            skipTaskBtn.addEventListener('click', skipCurrentTask);
+            completeWeeklyBtn.addEventListener('click', completeWeeklyTask);
+            completeMonthlyBtn.addEventListener('click', completeMonthlyTask);
+            prevWeekBtn.addEventListener('click', () => navigateWeek(-1));
+            nextWeekBtn.addEventListener('click', () => navigateWeek(1));
+            
+            // Close modal when clicking outside
+            completionModal.addEventListener('click', (e) => {
+                if (e.target === completionModal) {
+                    completionModal.classList.remove('active');
+                }
+            });
+        }
+
+        // Load state from localStorage
+        function loadStateFromStorage() {
+            const savedState = localStorage.getItem('videoEditing90DayChallenge');
+            if (savedState) {
+                const parsed = JSON.parse(savedState);
+                appState = { ...appState, ...parsed };
+                
+                // Update tasks completion status
+                if (parsed.dailyTasks) {
+                    appState.dailyTasks = parsed.dailyTasks;
+                }
+                if (parsed.weeklyTasks) {
+                    appState.weeklyTasks = parsed.weeklyTasks;
+                }
+                if (parsed.monthlyTasks) {
+                    appState.monthlyTasks = parsed.monthlyTasks;
+                }
+            }
+        }
+
+        // Save state to localStorage
+        function saveStateToStorage() {
+            localStorage.setItem('videoEditing90DayChallenge', JSON.stringify(appState));
+        }
+
+        // Display a random motivation quote
+        function displayRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * motivationQuotes.length);
+            motivationQuoteElement.textContent = motivationQuotes[randomIndex];
+        }
+
+        // Render the 7-day week calendar
+        function renderWeekCalendar() {
+            weekDaysContainer.innerHTML = '';
+            
+            const startDay = (appState.currentWeek - 1) * 7 + 1 + (appState.weekOffset * 7);
+            const endDay = Math.min(startDay + 6, 90);
+            
+            currentWeekElement.textContent = `Week ${Math.ceil(startDay/7)}: Days ${startDay}-${endDay}`;
+            
+            // Disable/enable navigation buttons
+            prevWeekBtn.disabled = startDay <= 1;
+            nextWeekBtn.disabled = endDay >= 90;
+            
+            for (let day = startDay; day <= endDay; day++) {
+                const task = appState.dailyTasks.find(t => t.id === day) || { completed: false, locked: day > appState.currentDay };
+                const dayOfWeek = getDayOfWeek(day);
+                
+                const dayElement = document.createElement('div');
+                dayElement.className = `day-box ${day === appState.currentDay ? 'current' : ''} ${task.completed ? 'completed' : ''} ${task.locked ? 'locked' : ''}`;
+                dayElement.innerHTML = `
+                    <div class="day-number">${day}</div>
+                    <div class="day-name">${dayOfWeek}</div>
+                    ${task.completed ? '<i class="fas fa-check" style="color: var(--success); margin-top: 5px;"></i>' : ''}
+                `;
+                
+                // Add click event to navigate to that day if it's not locked
+                if (!task.locked) {
+                    dayElement.addEventListener('click', () => {
+                        if (day <= appState.currentDay) {
+                            appState.currentDay = day;
+                            renderCurrentTask();
+                            renderWeekCalendar();
+                        }
+                    });
+                }
+                
+                weekDaysContainer.appendChild(dayElement);
+            }
+        }
+
+        // Get day of week name
+        function getDayOfWeek(dayNumber) {
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            // Start from Monday for day 1
+            return days[(dayNumber - 1) % 7];
+        }
+
+        // Navigate between weeks
+        function navigateWeek(direction) {
+            const newOffset = appState.weekOffset + direction;
+            const startDay = (appState.currentWeek - 1) * 7 + 1 + (newOffset * 7);
+            
+            // Don't navigate before day 1 or after day 90
+            if (startDay >= 1 && startDay + 6 <= 90) {
+                appState.weekOffset = newOffset;
+                renderWeekCalendar();
+            }
+        }
+
+        // Render current daily task
+        function renderCurrentTask() {
+            const task = appState.dailyTasks.find(t => t.id === appState.currentDay);
+            
+            if (!task) return;
+            
+            currentTaskContainer.innerHTML = `
+                <div class="task-header">
+                    <div class="task-title">${task.title}</div>
+                    <div class="task-status ${task.completed ? 'status-completed' : 'status-pending'}">
+                        ${task.completed ? 'Completed' : 'Pending'}
+                    </div>
+                </div>
+                <div class="task-description">${task.description}</div>
+            `;
+            
+            // Update button state
+            completeTaskBtn.disabled = task.completed;
+            skipTaskBtn.disabled = task.completed;
+            
+            if (task.completed) {
+                completeTaskBtn.innerHTML = '<i class="fas fa-check-double"></i> Task Completed';
+                completeTaskBtn.classList.remove('btn-success');
+                completeTaskBtn.classList.add('btn-outline');
+            } else {
+                completeTaskBtn.innerHTML = '<i class="fas fa-check-circle"></i> Complete Today\'s Task';
+                completeTaskBtn.classList.remove('btn-outline');
+                completeTaskBtn.classList.add('btn-success');
+            }
+        }
+
+        // Render current weekly task
+        function renderWeeklyTask() {
+            const task = appState.weeklyTasks.find(t => t.id === appState.currentWeek);
+            
+            if (!task) return;
+            
+            weeklyTaskContainer.innerHTML = `
+                <div class="current-task">
+                    <div class="task-header">
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-status ${task.completed ? 'status-completed' : 'status-pending'}">
+                            ${task.completed ? 'Completed' : 'Pending'}
+                        </div>
+                    </div>
+                    <div class="task-description">${task.description}</div>
+                </div>
+            `;
+            
+            // Update button state
+            completeWeeklyBtn.disabled = task.completed || task.locked;
+            
+            if (task.completed) {
+                completeWeeklyBtn.innerHTML = '<i class="fas fa-check-double"></i> Weekly Challenge Completed';
+                completeWeeklyBtn.classList.remove('btn-primary');
+                completeWeeklyBtn.classList.add('btn-outline');
+            } else if (task.locked) {
+                completeWeeklyBtn.innerHTML = '<i class="fas fa-lock"></i> Complete Daily Tasks First';
+                completeWeeklyBtn.disabled = true;
+            } else {
+                completeWeeklyBtn.innerHTML = '<i class="fas fa-check-circle"></i> Complete Weekly Challenge';
+                completeWeeklyBtn.classList.remove('btn-outline');
+                completeWeeklyBtn.classList.add('btn-primary');
+            }
+        }
+
+        // Render current monthly task
+        function renderMonthlyTask() {
+            const task = appState.monthlyTasks.find(t => t.id === appState.currentMonth);
+            
+            if (!task) return;
+            
+            monthlyTaskContainer.innerHTML = `
+                <div class="current-task">
+                    <div class="task-header">
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-status ${task.completed ? 'status-completed' : 'status-pending'}">
+                            ${task.completed ? 'Completed' : 'Pending'}
+                        </div>
+                    </div>
+                    <div class="task-description">${task.description}</div>
+                </div>
+            `;
+            
+            // Update button state
+            completeMonthlyBtn.disabled = task.completed || task.locked;
+            
+            if (task.completed) {
+                completeMonthlyBtn.innerHTML = '<i class="fas fa-check-double"></i> Monthly Challenge Completed';
+                completeMonthlyBtn.classList.remove('btn-primary');
+                completeMonthlyBtn.classList.add('btn-outline');
+            } else if (task.locked) {
+                completeMonthlyBtn.innerHTML = '<i class="fas fa-lock"></i> Complete Weekly Tasks First';
+                completeMonthlyBtn.disabled = true;
+            } else {
+                completeMonthlyBtn.innerHTML = '<i class="fas fa-check-circle"></i> Complete Monthly Challenge';
+                completeMonthlyBtn.classList.remove('btn-outline');
+                completeMonthlyBtn.classList.add('btn-primary');
+            }
+        }
+
+        // Complete current daily task
+        function completeCurrentTask() {
+            const task = appState.dailyTasks.find(t => t.id === appState.currentDay);
+            
+            if (!task || task.completed) return;
+            
+            // Mark task as completed
+            task.completed = true;
+            appState.completedDays++;
+            
+            // Unlock next day if it exists
+            const nextTask = appState.dailyTasks.find(t => t.id === appState.currentDay + 1);
+            if (nextTask) {
+                nextTask.locked = false;
+            }
+            
+            // Update streak
+            updateStreak();
+            
+            // Check for achievements
+            checkAchievements();
+            
+            // Update weekly and monthly task locks
+            updateTaskLocks();
+            
+            // Save state
+            saveStateToStorage();
+            
+            // Show completion modal
+            showCompletionModal('daily', task);
+        }
+
+        // Skip current task (not recommended)
+        function skipCurrentTask() {
+            if (confirm("Skipping tasks breaks your streak and discipline. Are you sure you want to skip?")) {
+                const task = appState.dailyTasks.find(t => t.id === appState.currentDay);
+                
+                if (!task || task.completed) return;
+                
+                // Move to next day without completing
+                appState.currentDay = Math.min(appState.currentDay + 1, 90);
+                
+                // Unlock the next day
+                const nextTask = appState.dailyTasks.find(t => t.id === appState.currentDay);
+                if (nextTask) {
+                    nextTask.locked = false;
+                }
+                
+                // Reset streak
+                appState.currentStreak = 0;
+                
+                // Save state
+                saveStateToStorage();
+                
+                // Update UI
+                renderWeekCalendar();
+                renderCurrentTask();
+                updateStats();
+                
+                alert("Task skipped. Remember, consistency is key to mastering video editing!");
+            }
+        }
+
+        // Complete weekly task
+        function completeWeeklyTask() {
+            const task = appState.weeklyTasks.find(t => t.id === appState.currentWeek);
+            
+            if (!task || task.completed || task.locked) return;
+            
+            task.completed = true;
+            
+            // Unlock next weekly task if it exists
+            const nextTask = appState.weeklyTasks.find(t => t.id === appState.currentWeek + 1);
+            if (nextTask) {
+                nextTask.locked = false;
+            }
+            
+            // Check for achievements
+            checkAchievements();
+            
+            // Save state
+            saveStateToStorage();
+            
+            // Show completion modal
+            showCompletionModal('weekly', task);
+        }
+
+        // Complete monthly task
+        function completeMonthlyTask() {
+            const task = appState.monthlyTasks.find(t => t.id === appState.currentMonth);
+            
+            if (!task || task.completed || task.locked) return;
+            
+            task.completed = true;
+            
+            // Unlock next monthly task if it exists
+            const nextTask = appState.monthlyTasks.find(t => t.id === appState.currentMonth + 1);
+            if (nextTask) {
+                nextTask.locked = false;
+            }
+            
+            // Check for achievements
+            checkAchievements();
+            
+            // Save state
+            saveStateToStorage();
+            
+            // Show completion modal
+            showCompletionModal('monthly', task);
+        }
+
+        // Show completion modal with appropriate message
+        function showCompletionModal(type, task) {
+            let message = "";
+            let nextChallenge = "";
+            
+            if (type === 'daily') {
+                message = `Great job completing ${task.title}! You're making progress in your 90-day editing journey.`;
+                
+                // Show next daily challenge
+                const nextTask = appState.dailyTasks.find(t => t.id === appState.currentDay + 1);
+                if (nextTask) {
+                    nextChallenge = `<strong>Next Challenge (Day ${nextTask.id}):</strong> ${nextTask.description}`;
+                } else {
+                    nextChallenge = "Congratulations! You've completed all 90 days of the challenge!";
+                }
+                
+                // Move to next day
+                appState.currentDay = Math.min(appState.currentDay + 1, 90);
+            } else if (type === 'weekly') {
+                message = `Excellent work completing ${task.title}! Weekly projects help solidify your skills.`;
+                
+                // Show next weekly challenge
+                const nextTask = appState.weeklyTasks.find(t => t.id === appState.currentWeek + 1);
+                if (nextTask) {
+                    nextChallenge = `<strong>Next Weekly Challenge:</strong> ${nextTask.description}`;
+                    appState.currentWeek++;
+                } else {
+                    nextChallenge = "Amazing! You've completed all weekly challenges!";
+                }
+            } else if (type === 'monthly') {
+                message = `Outstanding! ${task.title} completed. Monthly projects are where you truly see your progress.`;
+                
+                // Show next monthly challenge
+                const nextTask = appState.monthlyTasks.find(t => t.id === appState.currentMonth + 1);
+                if (nextTask) {
+                    nextChallenge = `<strong>Next Monthly Challenge:</strong> ${nextTask.description}`;
+                    appState.currentMonth++;
+                } else {
+                    nextChallenge = "Incredible! You've completed all monthly challenges!";
+                }
+            }
+            
+            modalMessage.textContent = message;
+            nextChallengeElement.innerHTML = nextChallenge;
+            completionModal.classList.add('active');
+        }
+
+        // Handle next task button in modal
+        function handleNextTask() {
+            completionModal.classList.remove('active');
+            renderWeekCalendar();
+            renderCurrentTask();
+            renderWeeklyTask();
+            renderMonthlyTask();
+            updateProgressBars();
+            updateStats();
+            renderAchievements();
+        }
+
+        // Update streak
+        function updateStreak() {
+            const today = new Date().toDateString();
+            
+            if (!appState.lastCompletionDate) {
+                // First completion
+                appState.currentStreak = 1;
+            } else {
+                const lastDate = new Date(appState.lastCompletionDate);
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                
+                if (lastDate.toDateString() === yesterday.toDateString() || 
+                    lastDate.toDateString() === today) {
+                    // Completed yesterday or today - streak continues
+                    if (lastDate.toDateString() !== today) {
+                        appState.currentStreak++;
+                    }
+                } else {
+                    // Streak broken
+                    appState.currentStreak = 1;
+                }
+            }
+            
+            appState.lastCompletionDate = today;
+        }
+
+        // Update weekly and monthly task locks based on progress
+        function updateTaskLocks() {
+            // Weekly tasks: unlock if at least 7 daily tasks completed
+            const completedDailyTasks = appState.dailyTasks.filter(t => t.completed).length;
+            
+            appState.weeklyTasks.forEach((task, index) => {
+                // Unlock weekly task if enough daily tasks completed for that week
+                const weekNumber = index + 1;
+                const requiredDays = weekNumber * 7;
+                task.locked = completedDailyTasks < requiredDays;
+            });
+            
+            // Monthly tasks: unlock if at least 30 daily tasks completed
+            appState.monthlyTasks.forEach((task, index) => {
+                const monthNumber = index + 1;
+                const requiredDays = monthNumber * 30;
+                task.locked = completedDailyTasks < requiredDays;
+            });
+        }
+
+        // Render editing tools
+        function renderTools() {
+            toolsGrid.innerHTML = '';
+            
+            editingTools.forEach(tool => {
+                const toolElement = document.createElement('div');
+                toolElement.className = `tool-item ${appState.selectedTools.includes(tool.id) ? 'selected' : ''}`;
+                toolElement.dataset.id = tool.id;
+                
+                toolElement.innerHTML = `
+                    <i class="${tool.icon}"></i>
+                    <div class="tool-name">${tool.name}</div>
+                    <div class="tool-category">${tool.category}</div>
+                `;
+                
+                toolElement.addEventListener('click', () => toggleToolSelection(tool.id));
+                
+                toolsGrid.appendChild(toolElement);
+            });
+        }
+
+        // Toggle tool selection
+        function toggleToolSelection(toolId) {
+            const index = appState.selectedTools.indexOf(toolId);
+            
+            if (index === -1) {
+                appState.selectedTools.push(toolId);
+            } else {
+                appState.selectedTools.splice(index, 1);
+            }
+            
+            renderTools();
+            
+            // Check for tool master achievement
+            if (appState.selectedTools.length > 0) {
+                unlockAchievement(7);
+            }
+        }
+
+        // Save resources and tools
+        function saveResources() {
+            const resourceStorage = document.getElementById('resource-storage').value;
+            const softwareType = document.getElementById('software-type').value;
+            
+            if (!resourceStorage || !softwareType) {
+                alert('Please fill in all resource information before saving.');
+                return;
+            }
+            
+            appState.resourceStorage = resourceStorage;
+            appState.softwareType = softwareType;
+            
+            // Save state
+            saveStateToStorage();
+            
+            // Check for resourceful achievement
+            unlockAchievement(8);
+            
+            // Show success message
+            modalMessage.textContent = "Your resources and tools have been saved! Based on your selections, we'll recommend relevant tutorials.";
+            nextChallengeElement.innerHTML = "<strong>Next Step:</strong> Continue with your daily editing challenges to build consistent habits.";
+            completionModal.classList.add('active');
+        }
+
+        // Render achievements
+        function renderAchievements() {
+            achievementsContainer.innerHTML = '';
+            
+            achievements.forEach(achievement => {
+                const achievementElement = document.createElement('div');
+                achievementElement.className = `achievement-badge ${achievement.unlocked ? 'unlocked' : 'locked'}`;
+                
+                achievementElement.innerHTML = `
+                    <div class="achievement-icon">
+                        <i class="${achievement.icon}"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 5px;">${achievement.name}</div>
+                        <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.7);">${achievement.description}</div>
+                    </div>
+                `;
+                
+                achievementsContainer.appendChild(achievementElement);
+            });
+        }
+
+        // Check and unlock achievements
+        function checkAchievements() {
+            const completedDailyTasks = appState.dailyTasks.filter(t => t.completed).length;
+            
+            // First step achievement
+            if (completedDailyTasks >= 1) {
+                unlockAchievement(1);
+            }
+            
+            // Week 1 complete achievement
+            if (completedDailyTasks >= 7) {
+                unlockAchievement(2);
+            }
+            
+            // Month 1 master achievement
+            if (completedDailyTasks >= 30) {
+                unlockAchievement(3);
+            }
+            
+            // Consistency king achievement
+            if (appState.currentStreak >= 7) {
+                unlockAchievement(4);
+            }
+            
+            // Halfway there achievement
+            if (completedDailyTasks >= 45) {
+                unlockAchievement(5);
+            }
+            
+            // Editing pro achievement (complete all 90 days)
+            if (completedDailyTasks >= 90) {
+                unlockAchievement(6);
+            }
+        }
+
+        // Unlock a specific achievement
+        function unlockAchievement(achievementId) {
+            const achievement = achievements.find(a => a.id === achievementId);
+            if (achievement && !achievement.unlocked) {
+                achievement.unlocked = true;
+                saveStateToStorage();
+            }
+        }
+
+        // Update progress bars
+        function updateProgressBars() {
+            // Calculate percentages
+            const completedDailyTasks = appState.dailyTasks.filter(t => t.completed).length;
+            const dailyPercentage = Math.round((completedDailyTasks / 90) * 100);
+            
+            const completedWeeklyTasks = appState.weeklyTasks.filter(t => t.completed).length;
+            const weeklyPercentage = Math.round((completedWeeklyTasks / 13) * 100);
+            
+            const completedMonthlyTasks = appState.monthlyTasks.filter(t => t.completed).length;
+            const monthlyPercentage = Math.round((completedMonthlyTasks / 3) * 100);
+            
+            // Update progress bars
+            document.getElementById('daily-progress').style.width = `${dailyPercentage}%`;
+            document.getElementById('weekly-progress').style.width = `${weeklyPercentage}%`;
+            document.getElementById('monthly-progress').style.width = `${monthlyPercentage}%`;
+            
+            // Update percentage text
+            document.getElementById('daily-percentage').textContent = `${dailyPercentage}%`;
+            document.getElementById('weekly-percentage').textContent = `${weeklyPercentage}%`;
+            document.getElementById('monthly-percentage').textContent = `${monthlyPercentage}%`;
+        }
+
+        // Update statistics
+        function updateStats() {
+            const completedDailyTasks = appState.dailyTasks.filter(t => t.completed).length;
+            
+            currentDayElement.textContent = appState.currentDay;
+            completedDaysElement.textContent = completedDailyTasks;
+            currentStreakElement.textContent = appState.currentStreak;
+            daysLeftElement.textContent = 90 - completedDailyTasks;
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
